@@ -1,0 +1,313 @@
+/* Reset e configurações básicas */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Times New Roman', serif;
+  font-size: 12pt;
+  line-height: 1.4;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  color: #000;
+}
+
+main {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 10mm;
+  background: #fff;
+}
+
+/* Controles de interface */
+#button-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid #ccc;
+}
+
+#generate-pdf {
+  padding: 8px 16px;
+  font-size: 12pt;
+  border: 1px solid #000;
+  background-color: #fff;
+  color: #000;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Cabeçalho estilo ENEM */
+.title-div {
+  text-align: center;
+  margin-bottom: 20mm;
+  border-bottom: 2px solid #000;
+  padding-bottom: 5mm;
+}
+
+.title-div h1 {
+  font-size: 18pt;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5mm;
+}
+
+/* Instruções */
+.instrucoes {
+  font-size: 11pt;
+  text-align: justify;
+  margin-bottom: 15mm;
+  padding: 8mm;
+  border: 1px solid #000;
+  background-color: #f9f9f9;
+}
+
+.instrucoes p {
+  margin: 0;
+}
+
+/* Container das questões */
+.questoes-container {
+  display: block;
+}
+
+/* Questão individual - CRÍTICO para não quebrar */
+.questao-wrapper {
+  margin-bottom: 8mm;
+  padding-bottom: 5mm;
+  border-bottom: 1px solid #ddd;
+
+  /* Propriedades para evitar quebra de página */
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.questao-header {
+  margin-bottom: 3mm;
+}
+
+.questao-numero {
+  font-weight: bold;
+  font-size: 14pt;
+  color: #000;
+  text-transform: uppercase;
+  margin-bottom: 2mm;
+}
+
+.questao-content {
+  width: 100%;
+}
+
+.titulo {
+  font-weight: bold;
+  font-size: 12pt;
+  margin-bottom: 3mm;
+}
+
+.titulo p {
+  margin: 0;
+  text-align: justify;
+}
+
+.pergunta {
+  font-size: 12pt;
+  text-align: justify;
+  margin-bottom: 5mm;
+  line-height: 1.5;
+}
+
+/* Opções das questões objetivas */
+.opcoes-container {
+  margin-left: 5mm;
+}
+
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 3mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.letra {
+  font-weight: bold;
+  margin-right: 5mm;
+  font-size: 12pt;
+  min-width: 8mm;
+  flex-shrink: 0;
+}
+
+.radio-input {
+  margin-right: 3mm;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.opcao-texto {
+  font-size: 12pt;
+  text-align: justify;
+  line-height: 1.4;
+  flex: 1;
+}
+
+/* Questões dissertativas */
+.resposta-dissertativa {
+  margin-top: 5mm;
+}
+
+.resposta-dissertativa textarea {
+  width: 100%;
+  min-height: 50mm;
+  padding: 3mm;
+  font-size: 12pt;
+  font-family: 'Times New Roman', serif;
+  border: 1px solid #000;
+  border-radius: 0;
+  line-height: 1.5;
+  resize: none;
+}
+
+/* Elementos Quill */
+.ql-container,
+.ql-editor {
+  height: auto !important;
+  overflow: visible !important;
+  font-size: 12pt !important;
+  font-family: 'Times New Roman', serif !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+.ql-editor p,
+.ql-editor div,
+.ql-editor span {
+  font-size: 12pt !important;
+  font-family: 'Times New Roman', serif !important;
+  line-height: 1.4 !important;
+  margin: 0 !important;
+  text-align: justify;
+}
+
+/* Imagens */
+img {
+  max-width: 180mm !important;
+  height: auto !important;
+  display: block;
+  margin: 3mm 0;
+  page-break-inside: avoid;
+}
+
+/* Tabelas */
+table {
+  width: 100% !important;
+  border-collapse: collapse;
+  margin: 3mm 0;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+table td,
+table th {
+  padding: 2mm;
+  border: 1px solid #000;
+  font-size: 11pt;
+  text-align: left;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+/* Código e fórmulas */
+pre,
+code {
+  font-family: 'Courier New', monospace;
+  font-size: 11pt;
+  white-space: pre-wrap;
+  word-break: break-all;
+  page-break-inside: avoid;
+}
+
+/* Classes para controle de quebra */
+.page-break-before {
+  page-break-before: always !important;
+  break-before: page !important;
+}
+
+.page-break-after {
+  page-break-after: always !important;
+  break-after: page !important;
+}
+
+.avoid-break {
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+/* Estilos específicos para PDF */
+@media print {
+  body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+
+  main {
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 10mm;
+  }
+
+  #button-container {
+    display: none !important;
+  }
+
+  .questao-wrapper {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    margin-bottom: 8mm;
+    orphans: 3;
+    widows: 3;
+  }
+
+  .opcao {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  img {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  table {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+
+@media print {
+  .questao-wrapper {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+/* Estilos para elementos sem quebra */
+.required {
+  display: none;
+}
